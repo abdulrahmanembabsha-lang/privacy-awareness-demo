@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Permission Demo</title>
+</head>
+<body>
+  <h2>Permissions Demo</h2>
+  <p>This page will ask for your permission before accessing camera or location.</p>
+
+  <button onclick="getLocation()">Share Location</button>
+  <button onclick="startCamera()">Enable Front Camera</button>
+
+  <pre id="output"></pre>
+  <video id="video" autoplay playsinline width="300"></video>
+
+  <script>
+    function getLocation() {
+      if (!navigator.geolocation) {
+        alert("Geolocation not supported");
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          document.getElementById("output").textContent =
+            `Latitude: ${pos.coords.latitude}\nLongitude: ${pos.coords.longitude}`;
+        },
+        err => alert("Location permission denied")
+      );
+    }
+
+    function startCamera() {
+      navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "user" }
+      }).then(stream => {
+        document.getElementById("video").srcObject = stream;
+      }).catch(() => alert("Camera permission denied"));
+    }
+  </script>
+</body>
+</html>
